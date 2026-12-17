@@ -1495,7 +1495,20 @@
     const p = (n) => String(n).padStart(2, "0");
     return `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}`;
   };
+  // Inside the Claude artifact viewer a page may not download by itself;
+  // the viewer's "downloads" capability saves the file instead.
+  let saver = null;
+  try {
+    if (window.claude && typeof window.claude.use === "function")
+      window.claude.use("downloads").then((d) => (saver = d), () => {});
+  } catch (e) {}
   function download(name, text, mime) {
+    if (saver) {
+      saver.save({ filename: name, data: text }).catch((e) => {
+        if (e && e.code !== "declined") uiAlert("This view cannot save files. Open the demo HTML file directly to download.");
+      });
+      return;
+    }
     try {
       const url = URL.createObjectURL(new Blob([text], { type: mime }));
       const a = document.createElement("a");
