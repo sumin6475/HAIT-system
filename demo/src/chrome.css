@@ -1,0 +1,153 @@
+/* The frame around the app: a desk, a browser window, and the demo guide.
+   Everything inside #viewport uses the app's own Tailwind classes. */
+:root { color-scheme: light; }
+html, body { height: 100%; }
+body { margin: 0; background: #17162b; overflow: hidden; }
+#stage {
+  height: 100vh; display: flex; gap: 14px; padding: 14px;
+  box-sizing: border-box;
+}
+#browser {
+  flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column;
+  border-radius: 12px; overflow: hidden; background: #fff;
+  box-shadow: 0 24px 60px -12px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.06);
+}
+
+/* Tab strip */
+#tabbar {
+  display: flex; align-items: flex-end; gap: 2px; height: 42px; padding: 0 10px;
+  background: #dde1ea; flex: none;
+}
+#tabbar .dots { display: flex; gap: 7px; padding: 0 12px 15px 4px; }
+#tabbar .dots i { width: 12px; height: 12px; border-radius: 50%; display: block; }
+.tab {
+  position: relative; display: flex; align-items: center; gap: 8px;
+  height: 34px; padding: 0 12px; min-width: 0; width: 230px;
+  border: 0; border-radius: 9px 9px 0 0; background: transparent; cursor: pointer;
+  font: 500 12.5px/1 "DM Sans", system-ui, sans-serif; color: #3d4152;
+}
+.tab:hover { background: rgba(255,255,255,.45); }
+.tab[aria-selected="true"] { background: #fff; color: #1d1f2b; }
+.tab .t { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-align: left; }
+.tab .fav { width: 16px; height: 16px; flex: none; }
+.tab .x { width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; color: #6b7080; }
+.tab .x:hover { background: #e7e9f0; }
+.tab .badge {
+  width: 8px; height: 8px; border-radius: 50%; background: hsl(38 92% 50%); flex: none;
+  box-shadow: 0 0 0 3px hsl(38 92% 50% / .25); animation: pulse 1.4s ease-in-out infinite;
+}
+@keyframes pulse { 50% { box-shadow: 0 0 0 6px hsl(38 92% 50% / 0); } }
+.tab.new { width: auto; padding: 0 10px; color: #6b7080; cursor: default; }
+.tab.new:hover { background: transparent; }
+
+/* Toolbar */
+#toolbar {
+  display: flex; align-items: center; gap: 4px; height: 44px; padding: 0 10px;
+  background: #fff; border-bottom: 1px solid #e4e6ee; flex: none;
+}
+#toolbar .nav {
+  width: 32px; height: 32px; border: 0; border-radius: 50%; background: transparent;
+  display: grid; place-items: center; color: #4a4f60; cursor: pointer;
+}
+#toolbar .nav:hover:not(:disabled) { background: #eef0f5; }
+#toolbar .nav:disabled { color: #b8bcc8; cursor: default; }
+#toolbar .nav svg, #addr-lock svg { width: 16px; height: 16px; }
+.addr {
+  flex: 1; display: flex; align-items: center; gap: 8px; height: 32px; margin-left: 6px;
+  padding: 0 14px; border-radius: 16px; background: #eff1f6; color: #5b6072;
+}
+.addr:focus-within { background: #fff; box-shadow: 0 0 0 2px hsl(245 55% 55% / .55); }
+#addr {
+  flex: 1; border: 0; background: transparent; outline: none; min-width: 0;
+  font: 400 13.5px/1 "DM Sans", system-ui, sans-serif; color: #22242f;
+}
+
+/* The page area. transform makes position:fixed dialogs stay inside it. */
+#viewport { position: relative; flex: 1; min-height: 0; transform: translateZ(0); background: hsl(228 25% 93%); }
+.view { position: absolute; inset: 0; overflow: auto; display: none; }
+.view.on { display: block; }
+#v-ext { background: #f4f5f8; }
+
+/* Demo guide */
+#guide {
+  flex: 0 0 316px; display: flex; flex-direction: column; min-height: 0;
+  color: #e9e8f7; font: 400 14px/1.5 "DM Sans", system-ui, sans-serif;
+}
+#guide.closed { flex-basis: 44px; }
+#guide .scroll { overflow-y: auto; flex: 1; min-height: 0; padding-right: 4px; }
+#guide .scroll::-webkit-scrollbar { width: 6px; }
+#guide .scroll::-webkit-scrollbar-thumb { background: #3a3860; border-radius: 3px; }
+.g-head { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+.g-head h2 { margin: 0; font-size: 19px; line-height: 1.2; font-weight: 700; color: #fff; }
+.g-head p { margin: 3px 0 0; font-size: 12.5px; color: #a9a7c9; }
+.g-toggle {
+  margin-left: auto; flex: none; width: 34px; height: 34px; border-radius: 9px; border: 0;
+  background: #26244a; color: #cfcdf0; display: grid; place-items: center; cursor: pointer;
+}
+.g-toggle:hover { background: #312f5c; }
+.g-toggle svg { width: 18px; height: 18px; }
+#guide.closed .g-body, #guide.closed .g-head > div { display: none; }
+#guide.closed .g-head { flex-direction: column; }
+.g-card { background: #211f40; border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+.g-card h3 {
+  margin: 0 0 8px; font-size: 12px; font-weight: 600; color: #a9a7c9; letter-spacing: .02em;
+}
+.g-now { background: #2b2860; box-shadow: inset 0 0 0 1px #4b44b8; }
+.g-now .lead { margin: 0; color: #fff; font-size: 15px; font-weight: 600; line-height: 1.35; }
+.g-now p { margin: 8px 0 0; color: #d6d4f2; font-size: 13.5px; }
+.g-now p b { color: #fff; }
+.g-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.g-btn {
+  border: 0; border-radius: 8px; padding: 8px 12px; min-height: 36px; cursor: pointer;
+  font: 600 13px/1.2 "DM Sans", system-ui, sans-serif; background: hsl(245 55% 60%); color: #fff;
+}
+.g-btn:hover { background: hsl(245 55% 66%); }
+.g-btn.ghost { background: #3a3770; color: #e9e8f7; }
+.g-btn.ghost:hover { background: #46428a; }
+.g-btn:focus-visible, .g-toggle:focus-visible, .g-step:focus-visible, .chip:focus-visible, .tab:focus-visible {
+  outline: 2px solid #b9b2ff; outline-offset: 2px;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.chip {
+  border: 1px solid #4b4886; background: transparent; color: #e9e8f7; border-radius: 999px;
+  padding: 5px 10px; font: 500 12px/1.2 "DM Sans", system-ui, sans-serif; cursor: pointer;
+}
+.chip:hover { background: #312f5c; }
+.chip b { font-family: "JetBrains Mono", monospace; font-weight: 500; }
+.g-steps { list-style: none; margin: 0; padding: 0; }
+.g-step {
+  width: 100%; display: flex; align-items: center; gap: 10px; border: 0; background: transparent;
+  color: #c9c7e6; text-align: left; padding: 5px 6px; border-radius: 8px; cursor: pointer;
+  font: 400 13px/1.3 "DM Sans", system-ui, sans-serif;
+}
+.g-step:hover { background: #2a2850; color: #fff; }
+.g-step .n {
+  width: 20px; height: 20px; border-radius: 50%; flex: none; display: grid; place-items: center;
+  font: 600 10.5px/1 "DM Sans", sans-serif; background: #33315e; color: #c9c7e6;
+}
+.g-step.gate { padding-left: 16px; color: #a09ec3; font-size: 12px; }
+.g-step.gate .n { width: 14px; height: 14px; background: transparent; color: hsl(38 92% 60%); }
+.g-step.gate .n svg { width: 13px; height: 13px; }
+.g-step.done .n { background: hsl(160 70% 42%); color: #fff; }
+.g-step.gate.done .n { background: transparent; color: hsl(160 70% 52%); }
+.g-step.cur { background: hsl(245 55% 55%); color: #fff; }
+.g-step.cur .n { background: #fff; color: hsl(245 55% 45%); }
+.g-step.gate.cur .n { background: transparent; color: #fff; }
+.g-opt { display: flex; align-items: center; gap: 10px; padding: 6px 0; cursor: pointer; font-size: 13px; color: #d6d4f2; }
+.g-opt input { width: 18px; height: 18px; accent-color: hsl(245 55% 62%); flex: none; }
+.g-foot { font-size: 12px; color: #8e8cb3; margin: 4px 2px 0; }
+.g-legend { margin: 0; padding: 0; list-style: none; font-size: 13px; color: #d6d4f2; }
+.g-legend li { display: flex; gap: 8px; align-items: baseline; padding: 3px 0; }
+.g-legend li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: hsl(262 96% 74%); flex: none; transform: translateY(-1px); }
+
+/* Small screens: the guide goes under the browser. */
+@media (max-width: 980px) {
+  body { overflow: auto; }
+  #stage { height: auto; flex-direction: column; padding: 8px; }
+  #browser { height: 88vh; flex: none; }
+  #guide, #guide.closed { flex: none; }
+  .tab { width: 160px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+}

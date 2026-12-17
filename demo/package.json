@@ -1,0 +1,14 @@
+{
+  "name": "hait-demo",
+  "private": true,
+  "description": "Builds hait-demo.html: a one-file, offline, clickable walk-through of the participant flow and the researcher dashboard.",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "lucide-static": "0.462.0",
+    "tailwindcss": "3.4.17",
+    "tailwindcss-animate": "1.0.7"
+  }
+}

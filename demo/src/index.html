@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HAIT system demo</title>
+<meta name="claude:search" content="Interactive walk-through of an experiment platform where two people and an AI participant choose an airline captain together. A browser-style frame holds two tabs: the researcher dashboard (sessions, gate approvals, chat logs, condition prompts, test harness) and the participant screens from code entry to the closing thank-you page, with a mock team chat. A side guide explains each step.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231a2f4a'/%3E%3Cpath fill='%23f8fafc' d='M9 10.5c0-1.38 1.12-2.5 2.5-2.5h9c1.38 0 2.5 1.12 2.5 2.5v6.25c0 1.38-1.12 2.5-2.5 2.5h-5.35l-3.15 2.4c-.55.42-1.35-.02-1.35-.68V19H11.5c-1.38 0-2.5-1.12-2.5-2.5V10.5z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>/*__TAILWIND__*/</style>
+<style>/*__CHROME__*/</style>
+</head>
+<body>
+<div id="stage">
+  <div id="browser" aria-label="Simulated browser window">
+    <div id="tabbar" role="tablist"></div>
+    <div id="toolbar">
+      <button class="nav" id="nav-back" aria-label="Back" disabled></button>
+      <button class="nav" id="nav-fwd" aria-label="Forward" disabled></button>
+      <button class="nav" id="nav-reload" aria-label="Reload"></button>
+      <label class="addr">
+        <span id="addr-lock"></span>
+        <input id="addr" spellcheck="false" autocomplete="off" aria-label="Address">
+      </label>
+    </div>
+    <div id="viewport">
+      <div class="view" id="v-admin"></div>
+      <div class="view" id="v-part"></div>
+      <div class="view" id="v-ext"></div>
+    </div>
+  </div>
+  <aside id="guide" aria-label="Demo guide"></aside>
+</div>
+<script>window.__DATA__ = /*__DATA__*/;</script>
+<script>/*__APP__*/</script>
+</body>
+</html>
