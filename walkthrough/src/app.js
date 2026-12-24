@@ -820,10 +820,9 @@
       const open = openState[c];
       const items = sorted
         .map(
-          (card) => `<div class="${cn("flex items-center gap-2 rounded-lg border bg-card", variant === "interactive" && "group relative", compact ? "p-2" : "gap-3 p-3")}">
+          (card) => `<div class="${cn("flex items-center gap-2 rounded-lg border bg-card", compact ? "p-2" : "gap-3 p-3")}"${variant === "interactive" && D.images[card.id] ? ` data-peek="${card.id}"` : ""}>
           <span class="${cn("text-sm", compact && "text-xs leading-snug")}">${esc(card.attribute)}</span>
           ${card.valence === "positive" ? ic("thumbs-up", cn("text-status-success shrink-0 ml-auto", compact ? "w-3.5 h-3.5" : "w-4 h-4")) : ic("thumbs-down", cn("text-destructive shrink-0 ml-auto", compact ? "w-3.5 h-3.5" : "w-4 h-4"))}
-          ${variant === "interactive" && D.images[card.id] ? `<img src="${D.images[card.id]}" alt="" class="hidden group-hover:block absolute right-full top-0 mr-2 w-48 rounded-lg border bg-card shadow-lg z-10">` : ""}
         </div>`,
         )
         .join("");

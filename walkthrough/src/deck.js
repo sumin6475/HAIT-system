@@ -89,6 +89,46 @@
     bub.classList.remove("on");
   });
 
+  // Trait picture for an info card row. It is drawn on the canvas, not inside the
+  // browser window, so the window edge never cuts it. It sits beside the row (left side,
+  // as in the real app) and may cross the window border; the row text stays readable.
+  const peek = $("#peek");
+  const peekImg = peek.querySelector("img");
+  let peekFor = null;
+  const hidePeek = () => {
+    peekFor = null;
+    peek.classList.remove("on");
+  };
+  fitEl.addEventListener("pointermove", (e) => {
+    const t = e.target.closest && e.target.closest("[data-peek]");
+    const id = t ? t.dataset.peek : null;
+    if (id !== peekFor) {
+      const src = id && window.HAIT && window.HAIT.D.images[id];
+      if (!src) return hidePeek();
+      peekFor = id;
+      peekImg.src = src;
+      peek.classList.add("on");
+    }
+    if (!id) return;
+    const f = fitEl.getBoundingClientRect();
+    const s = k();
+    const w = peek.offsetWidth;
+    const h = peek.offsetHeight || w;
+    const r = t.getBoundingClientRect();
+    const left = (r.left - f.left) / s;
+    const top = (r.top - f.top) / s;
+    let x = left - w - 16;
+    const flip = x < 16;
+    if (flip) x = left + r.width / s + 16;
+    peek.classList.toggle("flip", flip);
+    const y = Math.min(1080 - h - 16, Math.max(16, top + r.height / s / 2 - h / 2));
+    peek.style.setProperty("--x", x + "px");
+    peek.style.setProperty("--y", y + "px");
+  });
+  fitEl.addEventListener("pointerleave", hidePeek);
+  fitEl.addEventListener("scroll", hidePeek, true);
+  window.addEventListener("keydown", hidePeek);
+
   // Nodes with a "design decision" pop-up: shown on hover, or by the keyboard step.
   function wireNodes(scene, order) {
     const nodes = $$(".node", scene);
@@ -413,6 +453,7 @@
     id: "sc-change", name: "What I would change", steps: 2,
     html: () => `<div class="head"><div class="kicker">Looking back</div><h1 class="h1">What I would change</h1></div>
       <div class="how">
+        <div class="lab">What I did</div>
         <div class="stp"><b>1</b><div><h4>I designed it myself first</h4><p>The first design, the API, and a basic skeleton.</p></div></div>
         <div class="stp"><b>2</b><div><h4>Then I wrote it down for the AI</h4><p>The stack and the purpose of the system, defined in <span class="mono" style="font-size:.9em">CLAUDE.md</span>.</p></div></div>
         <div class="stp"><b>3</b><div><h4>Then I built fast</h4><p>With clear rules in place, building with an AI coding tool went quickly.</p></div></div>

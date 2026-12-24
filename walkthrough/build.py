@@ -36,6 +36,7 @@ html = f"""<!doctype html>
   <div id="chapter"></div>
   <div id="keys"><kbd>→</kbd><kbd>Space</kbd> next <kbd>←</kbd> back <kbd>1</kbd>–<kbd>9</kbd> scene <kbd>H</kbd> hide marks · demo: <kbd>A</kbd> <kbd>D</kbd> <kbd>W</kbd> <kbd>T</kbd> layout <kbd>P</kbd> pause chat <kbd>F</kbd> finish chat</div>
   <div id="cbubble"></div>
+  <div id="peek"><img alt=""></div>
 </div>
 <script>window.__DATA__={js(json.loads(read(SRC / "data.json")))};window.__A={js(assets)};</script>
 <script>{read(SRC / "app.js")}</script>
