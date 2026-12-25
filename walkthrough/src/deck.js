@@ -300,7 +300,7 @@
 
   // ---------- Scene 4: architecture ----------
   const arch = {
-    id: "sc-arch", name: "Architecture", steps: 5,
+    id: "sc-arch", name: "Architecture", steps: 1, // one stop: the design decisions show on hover only
     html: () => `<div class="head"><div class="kicker">Architecture</div><h1 class="h1">One server in the middle</h1></div>
       <svg class="links"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#5b6d8a"/></marker></defs>
         <path data-link="web server" marker-start="url(#ah)" marker-end="url(#ah)" d="M514 610 H652"/>
