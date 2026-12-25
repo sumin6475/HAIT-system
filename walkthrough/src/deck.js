@@ -434,6 +434,12 @@
     },
     init(el) {
       $$(".pnode", el).forEach((c) => tilt(c, { max: 5, scale: 1.04, lift: -6 }));
+      // The one-stop version has no steps: hovering a box shows its phase instead.
+      if (el.id !== "sc-pipe") return;
+      $$(".node", el).forEach((n) => {
+        n.addEventListener("pointerenter", () => pipe.step(+n.dataset.g.split(" ")[0], el));
+        n.addEventListener("pointerleave", () => pipe.step(0, el));
+      });
     },
     step(i, el) {
       $$(".phase span", el).forEach((s) => s.classList.toggle("on", +s.dataset.p === i));
@@ -472,7 +478,12 @@
   };
 
   // ---------- Navigation ----------
-  const SCENES = [cover, req, map, whole, arch, db, pipe, demo, change];
+  // The video path comes first: the demo early, then the data model, then one stop each for the
+  // architecture and the pipeline. The scenes after "change" are extra detail, kept for questions.
+  const pipeOne = { ...pipe, steps: 1 };
+  const pipeSteps = { ...pipe, id: "sc-pipe-steps", name: "AI dialogue processing, step by step" };
+  const SCENES = [cover, req, demo, db, arch, pipeOne, change, map, whole, pipeSteps];
+  const MAIN = SCENES.indexOf(change) + 1;
   const DEMO = SCENES.indexOf(demo);
   let si = -1;
   let st = 0;
@@ -504,8 +515,9 @@
     st = Math.min(step, SCENES[i].steps - 1);
     els.forEach((e, j) => e.classList.toggle("on", j === i));
     fitEl.classList.toggle("in-demo", i === DEMO);
-    $("#hud i").style.width = `${((i + 1) / SCENES.length) * 100}%`;
-    $("#chapter").innerHTML = i === 0 || i === DEMO ? "" : `<b>${String(i + 1).padStart(2, "0")}</b>${SCENES[i].name}`;
+    $("#hud i").style.width = `${Math.min(1, (i + 1) / MAIN) * 100}%`;
+    const no = i < MAIN ? String(i + 1).padStart(2, "0") : "+" + (i + 1 - MAIN);
+    $("#chapter").innerHTML = i === 0 || i === DEMO ? "" : `<b>${no}</b>${SCENES[i].name}`;
     if (i === DEMO) {
       if (window.STAGE.started && back) window.STAGE.resume();
       else window.STAGE.enter(step, step > 0);
