@@ -165,7 +165,7 @@
   const REQ = [
     ["Full-stack", "A participant app, a server, and a database.",
       `<div class="v-stack"><div><i style="background:var(--sky)"></i>Participant app</div><div><i style="background:var(--indigo)"></i>Server</div><div><i style="background:var(--mint)"></i>Database</div></div>`],
-    ["Real-time", "People and the AI chat live in one session.",
+    ["Real-time<br>100% online", "People and the AI chat live in one session, each from a different place.",
       `<div class="v-live"><span>A looks strong to me.</span><span>I have two negatives for A.</span><span>Alex<em></em><em></em><em></em></span></div>`],
     ["Stable", "Works with several participants in a session at the same time.",
       `<div class="v-many">${"<div><i></i><i></i><i></i></div>".repeat(6)}</div>`],
